@@ -1,0 +1,239 @@
+\<!DOCTYPE html>
+<html>
+<head>
+
+    <title>IPTraceX Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+<body>
+
+<header>
+    <h1>IPTraceX</h1>
+    <span>IP Intelligence Dashboard</span>
+
+    <form action="/logout" method="POST">
+        <button>Logout</button>
+    </form>
+</header>
+
+<main>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="alert">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- PUBLIC IP DETECTION -->
+
+    <section class="card public-ip-card">
+
+        <h2>🌐 My Public IP</h2>
+
+        <h1>{{ public_ip }}</h1>
+
+        <p>
+            Status:
+            <strong>{{ public_ip_status }}</strong>
+        </p>
+
+        {% if public_ip and public_ip != "Unavailable" %}
+
+        <form action="/lookup" method="POST">
+
+            <input type="hidden"
+                   name="ip"
+                   value="{{ public_ip }}">
+
+            <button type="submit">
+                Analyze My Public IP
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </section>
+
+    <section class="grid">
+
+        <div class="card">
+
+            <h2>IP Intelligence</h2>
+
+            <form action="/lookup" method="POST">
+
+                <input name="ip"
+                placeholder="Enter public IP address"
+                required>
+
+                <button>Analyze IP</button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h2>DNS Intelligence</h2>
+
+            <form action="/dns" method="POST">
+
+                <input name="domain"
+                placeholder="example.com"
+                required>
+
+                <button>DNS Lookup</button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h2>LAN Discovery</h2>
+
+            <form action="/scan" method="POST">
+
+                <input name="network"
+                placeholder="192.168.1.0/24"
+                required>
+
+                <button>Scan Authorized LAN</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    {% if result %}
+
+    <section class="card">
+
+        <h2>IP Intelligence Results</h2>
+
+        <p>IP: {{ result.ip }}</p>
+        <p>Country: {{ result.country }}</p>
+        <p>City: {{ result.city }}</p>
+        <p>Region: {{ result.region }}</p>
+        <p>ISP: {{ result.isp }}</p>
+        <p>ASN: {{ result.asn }}</p>
+        <p>Organization: {{ result.org }}</p>
+
+        <h3>Threat Intelligence</h3>
+
+        <p>Status: {{ result.threat.status }}</p>
+        <p>Score: {{ result.threat.score|default("Unknown") }}</p>
+        <p>Reports: {{ result.threat.reports|default("Unknown") }}</p>
+
+        <h3>RDAP Information</h3>
+
+        <p>Network: {{ result.rdap.name }}</p>
+        <p>Range: {{ result.rdap.start_address }}
+        – {{ result.rdap.end_address }}</p>
+
+        {% if result.geo %}
+
+            <h3>Approximate Location</h3>
+
+            <div id="map"></div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    {% if dns_result %}
+
+    <section class="card">
+
+        <h2>DNS Records</h2>
+
+        {% for record, values in dns_result.items() %}
+
+            <h3>{{ record }}</h3>
+
+            {% for value in values %}
+                <p>{{ value }}</p>
+            {% else %}
+                <p>No records found</p>
+            {% endfor %}
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+
+    {% if devices %}
+
+    <section class="card">
+
+        <h2>Discovered LAN Devices</h2>
+
+        {% for device in devices %}
+
+            <p>
+                IP: {{ device.ip }}
+                | Type: {{ device.type }}
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+
+    <section class="card">
+
+        <h2>Recent IP Lookup History</h2>
+
+        {% for item in history %}
+
+            <p>
+                {{ item.ip }}
+                | {{ item.country }}
+                | {{ item.isp }}
+                | {{ item.threat_status }}
+                | {{ item.created_at }}
+            </p>
+
+        {% else %}
+
+            <p>No lookup history available.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+{% if result and result.geo %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='map.js') }}"></script>
+
+<script>
+    initializeMap(
+        {{ result.geo.latitude|tojson }},
+        {{ result.geo.longitude|tojson }}
+    );
+</script>
+
+{% endif %}
+
+</body>
+</html>
