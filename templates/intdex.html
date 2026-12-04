@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IPTraceX | Cyber Intelligence</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>IP<span>TraceX</span></h2>
+
+        <p class="menu">MAIN MENU</p>
+
+        <a class="active" href="/">Dashboard</a>
+        <a href="#lookup">IP Intelligence</a>
+        <a href="#results">Analysis Results</a>
+        <a href="#history">History</a>
+
+        <div class="bottom">
+            <p>IPTraceX v1.0</p>
+            <small>Security Intelligence</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <h2>Intelligence Dashboard</h2>
+                <p>IP Intelligence & Network Monitoring</p>
+            </div>
+
+            <span class="online">● SYSTEM ONLINE</span>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to IPTraceX</h1>
+            <p>Analyze public IP addresses with advanced intelligence.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="card">
+                <small>PLATFORM</small>
+                <h2>IPTraceX</h2>
+            </div>
+
+            <div class="card">
+                <small>LOOKUP ENGINE</small>
+                <h2>ONLINE</h2>
+            </div>
+
+            <div class="card">
+                <small>INTELLIGENCE</small>
+                <h2>READY</h2>
+            </div>
+
+        </section>
+
+        <section class="panel" id="lookup">
+
+            <h2>IP Address Intelligence</h2>
+            <p>Enter a public IP address for analysis.</p>
+
+            <div class="search">
+                <input id="ipInput" placeholder="Example: 8.8.8.8">
+                <button id="searchBtn" onclick="lookupIP()">
+                    ANALYZE IP
+                </button>
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+        <section class="results" id="results">
+
+            <div class="card">
+                <small>IP ADDRESS</small>
+                <h3 id="ipResult">---</h3>
+            </div>
+
+            <div class="card">
+                <small>COUNTRY</small>
+                <h3 id="countryResult">---</h3>
+            </div>
+
+            <div class="card">
+                <small>CITY</small>
+                <h3 id="cityResult">---</h3>
+            </div>
+
+            <div class="card">
+                <small>ISP</small>
+                <h3 id="ispResult">---</h3>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Geolocation Information</h2>
+            <p>Approximate IP-based location.</p>
+
+            <div class="location">
+                <p>Latitude: <span id="latitude">---</span></p>
+                <p>Longitude: <span id="longitude">---</span></p>
+                <p>ASN: <span id="asn">---</span></p>
+                <p>Timezone: <span id="timezone">---</span></p>
+            </div>
+        </section>
+
+        <section class="panel" id="history">
+            <h2>Lookup History</h2>
+            <div id="historyList">No searches yet.</div>
+        </section>
+
+        <footer>
+            IPTraceX © 2026 | Cyber Intelligence Platform
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
