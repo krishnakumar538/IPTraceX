@@ -1,0 +1,12 @@
+��tablehistoryhistoryCREATE TABLE history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ip TEXT NOT NULL,
+                country TEXT,
+                isp TEXT,
+                threat_status TEXT,
+                created_at TEXT NOT NULL
+            )P++Ytablesqlite_sequencesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)�J�stableusersusersCREATE TABLE users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL
+            ))=indexsqlite_autoindex_users_1users
