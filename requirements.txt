@@ -1,0 +1,7 @@
+Flask
+requests
+dnspython
+python-nmap
+pytest
+python-dotenv
+gunicorn
